@@ -24,6 +24,10 @@
 단, preflight 요청은 서버쪽에 처리 할 수있는 기능이 추가로 필요하다.
 
 2. **JSONP(JSON with padding)**<br>
-cross-origin 이슈가 발생했을때 CORS 방식을 사용할수없는 상황이 있는데(익스플로러9 버전이하) 이때 유일하게 해당 이슈를 **우회할수있는** 방법이 JSONP 방식이다.
+cross-origin 이슈가 발생했을때 CORS 방식을 사용할수없는 상황이 있는데(익스플로러9 버전이하) 이때 유일하게 해당 이슈를 **우회할수있는** 방법이 JSONP 방식이다. <U>HTML의 <script>태그로 요청되는 호출에는 cross-origin 정책이 적용되지 않는점을 이용한 우회 방법.</U>
     1. `<script type="text/javascript" src="외부도메인?callback=myfunc"></script>`
+        1. <script> 태그는 src에 설정된 주소로 호출한 결과로 javascript를 불러오고 해당 코드는 요청할때 url에 파라미터로 보낸 callback 이라는 변수에 들어있는 값을 함수명으로 가지는 함수.<br>
+         `<script type="text/javascript" src="외부도메인?callback=myfunc"></script>` 가 실행이되면<br>
+=> `myfunc({data})`  실제 필요로하는 데이터는 함수의 인자로 들어가있는 객체이다
+
 
