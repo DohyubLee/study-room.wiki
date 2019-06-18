@@ -25,9 +25,41 @@
 
 2. **JSONP(JSON with padding)**<br>
 cross-origin 이슈가 발생했을때 CORS 방식을 사용할수없는 상황이 있는데(익스플로러9 버전이하) 이때 유일하게 해당 이슈를 **우회할수있는** 방법이 JSONP 방식이다. <U>HTML의 <script>태그로 요청되는 호출에는 cross-origin 정책이 적용되지 않는점을 이용한 우회 방법.</U>
-    1. `<script type="text/javascript" src="외부도메인?callback=myfunc"></script>`
-        1. <script> 태그는 src에 설정된 주소로 호출한 결과로 javascript를 불러오고 해당 코드는 요청할때 url에 파라미터로 보낸 callback 이라는 변수에 들어있는 값을 함수명으로 가지는 함수.<br>
-         `<script type="text/javascript" src="외부도메인?callback=myfunc"></script>` 가 실행이되면<br>
-=> `myfunc({data})`  실제 필요로하는 데이터는 함수의 인자로 들어가있는 객체이다
+    1. 클라이언트쪽 설정<br>
+    `<script type="text/javascript" src="외부도메인?callback=myfunc"></script>`
+        1. 미리 myfunc라는 함수를 정의<br>
+        ```
+        <script>
+          function myfunc(data) {
+            console.log(data)
+          }
+        </script>
+        ```
+        2. <script> 태그는 src에 설정된 주소로 호출한 결과로 javascript를 불러오고 해당 코드는 요청할때 url에 파라미터로 보낸 
+           callback 이라는 변수에 들어있는 값을 함수명으로 가지는 함수가 리턴.<br>
+           위에 <script>가 실행이되면<br>
+           => myfunc({data}) 실제 필요로하는 데이터는 함수의 인자로 들어가있는 객체이다  <br>
+    2. 서버쪽 설정<br>
+    서버쪽에서는 요청이 들어오면 파라미터로 전달된 callback이라는 변수의 값을 체크하고 해당값을 함수명으로 가지는 함수를 반환을 해주 
+    게되는데 반환을 해줄때 인자로 필요로하는 데이터를 넣어서 문자열형태로 보내줌 ex) `"myfunc({data})"` 
 
+    3. **JSONP ≒ jquery**<br>
+    JSONP는 <script>태그를 사용하는거지만 실제로 가장 많이 쓰는 방법은 jquery를 통해 ajax 쓰듯이 사용하는 방법이 제일 흔함<br>
+    또한 fetch 나 axios를 통해서는 불가능하기때문에 jsonp는 jquery라 밀접한 관계가 형성되어있음
 
+    4. react 내에서 jsonp 사용하기
+         1. 함수 정의
+         ```
+         let funcScript = document.createElement("script");
+         funcScript.text = function myfunc(data) {
+             console.log("data", data)
+         }
+         document.getElementsByTagName('body')[0].appendChild(funcScript);
+         ```
+         2. <script>를 통해 요청
+         ```
+         let script = document.createElement("script");
+         script.type = "text/javascript";
+         script.src = url + 'portal_api/get_banner.php' + '?callback=myfunc';
+         document.getElementsByTagName('body')[0].appendChild(script);
+         ```
