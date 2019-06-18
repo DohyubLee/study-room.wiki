@@ -11,16 +11,19 @@
 1. **CORS(Cross-Origin Resource Sharing)**<br>
 웹 브라우저에서 다른 도메인 서버와 통신하기 위한 방식을 표준화한 스팩<br>
 외부 도메인으로부터 요청이 들어왔을때 cross-origin 이슈를 해결하기위해선 요청을 받는쪽 즉 응답해주는 서버에서 몇가지 응답헤더를 설정해줘야한다 
-  1. **access-control-allow-origin**
-      1. `access-control-allow-origin: *`<br>
+   1. **access-control-allow-origin**
+       1. `access-control-allow-origin: *`<br>
 이 헤더값을 *로 주게되면 모든 도메인의 요청을 허용한다는 의미가된다. 가장 간단한 cross-origin 이슈 핸들링 방법이다
-      2. `access-control-allow-origin: http://sports.named.com`<br>
+       2. `access-control-allow-origin: http://sports.named.com`<br>
 이 헤더값에 특정 도메인을 넣어주게되면 해당 도메인의 요청은 허용이 된다는 의미 
-  2. **access-control-allow-methods**
-      1. `access-control-allow-methods: GET, POST, PUT, DELETE, OPTION`<br>
+   2. **access-control-allow-methods**
+       1. `access-control-allow-methods: GET, POST, PUT, DELETE, OPTION`<br>
 이 헤더는 지정해주지않으면 GET, POST만 요청이가능하고 지정해주게됨면 지정된 method만 요청 할 수있다.
-      2. `OPTION`
+       2. `OPTION`
 이 값은 preflight request(사전요청)과 관련이 있는데 클라이언트(브라우저)에서 요청을 할때 요청하려는 url이 외부 도메인이라면 브라우저는 OPTION 메서드로 요청을 미리 날려보거 요청권한을 확인하고 나서 본 요청을 하기된다.<br>
 단, preflight 요청은 서버쪽에 처리 할 수있는 기능이 추가로 필요하다.
 
+2. **JSONP(JSON with padding)**<br>
+cross-origin 이슈가 발생했을때 CORS 방식을 사용할수없는 상황이 있는데(익스플로러9 버전이하) 이때 유일하게 해당 이슈를 **우회할수있는** 방법이 JSONP 방식이다.
+    1. `<script type="text/javascript" src="외부도메인?callback=myfunc"></script>`
 
