@@ -73,6 +73,7 @@
 
 ### `display: inline-block;`으로 left, right box 정렬
 - #### prettier 적용된 에디터일 경우
+이 방식으로 정렬은 비추임
 ```
 .container {
   width: 800px;
