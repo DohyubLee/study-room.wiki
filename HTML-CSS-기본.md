@@ -166,3 +166,32 @@
 }
 
 ```
+
+### 기본 blog `clear: both` 추가 설명 및 수정 버전
+```
+<!-- 수정 버전 -->
+<div class="container">
+   <div class="blog-content">
+      <div>
+         <img src="lion.png" class="blog-profile" />
+         <div class="blog-name">
+            <h4 style="margin: 5px">이름</h4>
+            <p style="margin: 5px">날짜</p>
+         </div>
+      </div>
+      <div style="clear: both"></div>
+      <!-- 기존 처럼 아래 div에서 clear: both를 했을경우
+      margin-top 적용이 애매하니 임의의 div를 중간에 삽입해
+      clear: both;를 주고 float효과를 꺼주고 거서부터 다시 시작
+      위에 div 없애고 아래 div에서 기존처럼 
+      clear: both; margin-top; 줘보면 알수있음 -->
+      <div style="margin-top: 10px">
+         <h4>블로그글</h4>
+         <p>가성비 맛집 발견</p>
+      </div>
+   </div>
+   <div class="blog-img">
+      <img src="lion.png" alt="" width="100%" />
+   </div>
+</div>
+```
