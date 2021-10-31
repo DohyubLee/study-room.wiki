@@ -111,3 +111,58 @@
 }
 
 ```
+### 기본 blog 레이아웃 만들기
+<img src="https://user-images.githubusercontent.com/36531420/139580150-f9f7dccb-bb40-4e8a-a63b-d9d8f727135e.png" title="블로그" alt="blog"></img><br/>
+```
+<!-- HTML 코드 -->
+<div class="container">
+   <div class="blog-content">
+      <div>
+         <img src="lion.png" class="blog-profile" />
+         <div class="blog-name">
+            <h4 style="margin: 5px">이름</h4>
+            <p style="margin: 5px">날짜</p>
+         </div>
+      </div>
+      <!-- float 효과 끝내기, 영역 인식됨 -->
+      <div style="clear: both">
+         <h4>블로그글</h4>
+         <p>가성비 맛집 발견</p>
+      </div>
+   </div>
+   <div class="blog-img">
+      <img src="lion.png" alt="" width="100%" />
+   </div>
+</div>
+```
+```
+/* CSS 코드 */
+.container {
+  width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+  /* box 가운데 정렬 시키기 */
+}
+
+.blog-content {
+  width: 80%;
+  height: 200px;
+  float: left;
+}
+
+.blog-img {
+  width: 20%;
+  height: 200px;
+  float: left;
+}
+
+.blog-profile {
+  width: 50px;
+  float: left;
+}
+
+.blog-name {
+  float: left;
+}
+
+```
