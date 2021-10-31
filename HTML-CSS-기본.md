@@ -15,3 +15,6 @@
   margin-right: auto;
 }
 ```
+
+### 기본 layout 구조
+
