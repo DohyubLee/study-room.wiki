@@ -195,3 +195,39 @@
    </div>
 </div>
 ```
+### 기본 blog navbar 추가
+```html
+<nav>
+   <ul class="navbar addclass"> <!-- class를 여러개 적용가능 -->
+   <li><a href="#">영화</a></li>
+   <li><a href="#">맛집</a></li>
+   <li><a href="#">IT</a></li>
+   <li><a href="#">컴퓨터</a></li>
+   </ul>
+</nav>
+<div class="container">
+<!-- 생략 -->
+</div>
+```
+```css
+/* 하위 모든 li태그에 적용 */
+.navbar li { 
+}
+/* 직속 li태그에만 적용 */
+.navbar > li {
+  display: inline-block;
+  width: 60px;
+  background: #eee;
+  text-align: center;
+  /* 태그 내 글자 정렬 */
+  padding: 10px;
+  border-radius: 5px;
+}
+
+.navbar a {
+  font-size: 16;
+  text-decoration: none;
+  /* a태그 밑줄 제거 */
+}
+
+```
