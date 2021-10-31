@@ -1,12 +1,12 @@
 
-## CSS 적용 우선순위
+# CSS 적용 우선순위
     1. style 속성 직접 적용 
     2. id 선택자
     3. class 선택자
     4. 태그
 
-## 태그 기본 정렬
-### `<img />` 태그 가운데 정렬
+# 태그 기본 정렬
+## `<img />` 태그 가운데 정렬
 ```css
 {
   width: 100px;
@@ -16,7 +16,7 @@
 }
 ```
 
-### 기본 layout 구조 정렬
+## [기본 layout] 구조 정렬
 <img src="https://user-images.githubusercontent.com/36531420/139576865-044be408-12f9-4bd4-879e-536b362a92cd.png" title="레이아웃" alt="layout"></img><br/>
 ```html
 <!-- HTML 코드 -->
@@ -71,8 +71,8 @@
 
 ```
 
-### `display: inline-block;`으로 left, right box 정렬
-- #### prettier 적용된 에디터일 경우
+## [기본 layout] `display: inline-block;`방식으로 left, right box 정렬
+- ### prettier 적용된 에디터일 경우
 이 방식으로 정렬은 비추임
 ```css
 .container {
@@ -111,7 +111,7 @@
 }
 
 ```
-### 기본 blog 레이아웃 만들기
+## [기본 blog] 레이아웃 만들기
 <img src="https://user-images.githubusercontent.com/36531420/139580150-f9f7dccb-bb40-4e8a-a63b-d9d8f727135e.png" title="블로그" alt="blog"></img><br/>
 ```html
 <!-- HTML 코드 -->
@@ -167,7 +167,7 @@
 
 ```
 
-### 기본 blog `clear: both` 추가 설명 및 수정 버전
+## [기본 blog] `clear: both` 추가 설명 및 수정 버전
 ```html
 <!-- 수정 버전 -->
 <div class="container">
@@ -195,7 +195,7 @@
    </div>
 </div>
 ```
-### 기본 blog navbar 추가
+## [기본 blog] navbar 추가
 ```html
 <nav>
    <ul class="navbar addclass"> <!-- class를 여러개 적용가능 -->
