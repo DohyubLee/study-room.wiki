@@ -17,4 +17,4 @@
 ```
 
 ### 기본 layout 구조
-
+<img src="https://github.com/DohyubLee/study-room/issues/1#issue-1040424351" width="50px" height="50px" title="레이아웃" alt="layout"></img><br/>
