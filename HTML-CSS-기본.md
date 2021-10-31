@@ -16,7 +16,7 @@
 }
 ```
 
-### 기본 layout 구조
+### 기본 layout 구조 정렬
 <img src="https://user-images.githubusercontent.com/36531420/139576865-044be408-12f9-4bd4-879e-536b362a92cd.png" title="레이아웃" alt="layout"></img><br/>
 ```
 // HTML 코드
@@ -28,6 +28,7 @@
 </div>
 ```
 ```
+// CSS 코드
 .container {
   width: 800px;
 }
@@ -65,6 +66,46 @@
   /*
   clear: both;
   float로 생긴 무시현상 해결해줌
+  */
+}
+
+```
+
+### `display: inline-block;`으로 left, right box 정렬
+- #### prettier 적용된 에디터일 경우
+```
+.container {
+  width: 800px;
+  font-size: 0px;
+  /*
+  font-size: 0px;
+  div 태그사이에 공백도 인식되기 때문에 공간은 딱 맞게 설정한거라면 0으로 해줌
+  */
+}
+.left-menu {
+  width: 20%;
+  height: 400px;
+  background: cornflowerblue;
+  display: inline-block;
+  vertical-align: top;
+  /*
+  display: inline-block;
+  가로영역 전체가 아닌 자기 영역만을 가지는 box
+  vertical-align: top;
+  오른쪽 박스에서 글자를 썻을경우 baseline에 따른 이상현상을 방지하기위해서 사용
+  */
+}
+
+.right {
+  width: 80%;
+  height: 400px;
+  background-color: coral;
+  display: inline-block;
+  font-size: 15px;
+  /*
+  font-size: 15px;
+  부모인 container 박스의 inherit(상속)을 받아 font-size가 0으로 기본설정이 되기때문에 다시 설정해줌
+  참고로 inherit(상속)은 적용 우선순위가 가장 낮음
   */
 }
 
