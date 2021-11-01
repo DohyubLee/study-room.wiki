@@ -407,3 +407,35 @@ div {
   border, padding까지 포함하여 인식함 */
 }
 ```
+## [form&input] 기본 설명
+<img src="https://user-images.githubusercontent.com/36531420/139725680-b4d533c9-8891-4354-8639-183e07219156.png" title="배경" alt="back"></img><br/>
+```html
+<form>
+   <input type="text" value="aaaa" name="age" class="text-input" />
+   <input type="password" />
+   <input type="date" />
+   <!-- 여러가지 type의 input태그. value는 미리입력된값, name은 전송시 서버에서
+   판별한 인식표 -->
+
+   <input type="submit" />
+   <button type="submit">전송</button>
+   <!-- form 전송버튼의 형태들 -->
+
+   <select>
+      <option>fdgdf</option>
+      <option>dfgdfg</option>
+      <option>hhhh</option>
+   </select>
+   <textarea rows="10">sdsads</textarea>
+   <!-- input외에 여러가지 입력폼들이 있음 -->
+</form>
+```
+```css
+/* 특정 type의 input태그만 적용시 */
+input[type="text"] {
+  padding: 10px;
+  font-size: 20px;
+  border: 1px solid red;
+  border-radius: 5px;
+}
+```
