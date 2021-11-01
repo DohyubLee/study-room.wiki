@@ -270,6 +270,8 @@
 }
 ```
 ## [background 속성] position 속성 사용하기 및 수정
+<img src="https://user-images.githubusercontent.com/36531420/139692649-5859bafd-6735-478f-b14f-f6ffa4fd9eb2.png" title="배경" alt="back"></img><br/>
+
 ```html
 <body style="margin: 0px">   <!-- body 태그에 기본적으로 적용된 마진 없애기 -->
    <div class="main-background">
@@ -281,4 +283,55 @@
       <button class="main-button">구매하기</button>
    </div>
 </body>
+```
+```css
+.main-background {
+  width: 100%;
+  height: 500px;
+  background-image: url(../img/shoes.jpg);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  padding: 1px;
+  text-align: center;
+  /* 해당 박스내의 요소들 가로방향 가운데 정렬 */
+}
+
+.main-title {
+  color: white;
+  font-size: 40px;
+  margin-top: 100px;
+}
+
+.main-content {
+  color: white;
+}
+
+.main-button {
+  padding: 15px;
+  font-size: 20px;
+  background: white;
+  border: none;
+  border-radius: 5px;
+  /* position: static; */
+  /* 좌표 이동 안함 */
+
+  /* position: fixed; */
+  /* 현재화면 기준으로 좌표이동 고정된 효과
+  화면 사이즈를 조정해도 기준좌표에 고정됨 */
+
+  /* position: relative; */
+  /* 현재 나를 기준으로 좌표이동 */
+
+  position: absolute;
+  /* 부모중에 position: relative; 가 적용된 부모기준으로
+  좌표이동 */
+  left: 0;
+  right: 0;
+  margin-left: auto;
+  margin-right: auto;
+  width: 150px;
+  /* position: absolute; 적용된 박스의 가운데 정렬할때 사용 */
+}
+
 ```
