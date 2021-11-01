@@ -368,3 +368,42 @@
   z-index: 4;
 }
 ```
+## [background 화면] `box-sizing: border-box;` 설명
+<img src="https://user-images.githubusercontent.com/36531420/139698919-eb947752-73d0-4f21-9c39-1dcb3682b039.png" title="배경" alt="back"></img><br/>
+```html
+<div class="explain-box">
+   <h4>How we design our shoes</h4>
+   <p>
+     Lorem ipsum dolor sit amet consectetur adipisicing elit. Quas cupiditate, aliquam ipsum esse
+     magni vero ut deleniti aspernatur ea obcaecati corrupti nobis quidem beatae?
+   </p>
+</div>
+<br />
+<div class="explain-box" style="padding: 50px">
+   <h4>How we design our shoes</h4>
+   <p>
+     Lorem ipsum dolor sit amet consectetur adipisicing elit. Quas cupiditate, aliquam ipsum esse
+     magni vero ut deleniti aspernatur ea obcaecati corrupti nobis quidem beatae?
+   </p>
+</div>
+```
+```css
+.explain-box {
+  width: 80%;
+  max-width: 600px;
+  /* width값을 %로 주었을때 최대사이즈를 지정할 수있음
+  반응형 UI에 사용됨 */
+  /* 생략 */
+}
+```
+<img src="https://user-images.githubusercontent.com/36531420/139698926-890d1713-9d03-422f-8196-74ff53dae065.png" title="배경" alt="back"></img><br/>
+```css
+div {
+  box-sizing: border-box;
+  /* 위 예시에서 max-width값을 설정했는데도 padding값이 
+  추가 적용된것은 border, padding를 포함한 값이 기준이
+  아니라 안쪽에 content만 기준을 삼기때문에 일어난 현상
+  기본적으로 box-sizing: border-box; 값을 주면
+  border, padding까지 포함하여 인식함 */
+}
+```
