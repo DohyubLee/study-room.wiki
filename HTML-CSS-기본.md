@@ -231,3 +231,41 @@
 }
 
 ```
+## [background 속성] 사용해보기
+```html
+<div class="main-background">
+   <h4 class="main-title">Buy Our Shoes!</h4>
+</div>
+
+```
+```css
+.main-background {
+  width: 100%;
+  height: 500px;
+  background-image: url(../img/shoes.jpg);
+  background-size: cover;
+  /* 현재 설정된 사이즈에 맞춰서 배경이 채워짐
+  비율상 이미지가 안맞으면 짤림 */
+  background-repeat: no-repeat;
+  /* background는 기본적으로 여백이 있으면 반복해서 채우기때문에 이 값을 주면 반복하지않음 */
+  background-position: center;
+  /* 이미지가 채워지는 위치 값 바꿔보면서 화면 늘려보면
+  알 수있음 */
+  /* background-attachment: fixed; */
+  /* 스크롤시 배경위치 설정, fixed값을 설정하면 스크롤해도
+  배경이 고정됨 */
+  /* filter: brightness(70%); */
+  /* 박스에 보정입히기, 위 설정은 밝기 조절 */
+  padding: 1px;
+  /* margin collapse 현상을 방지하기 위해 padding값 적용 */
+}
+
+.main-title {
+  color: white;
+  font-size: 40px;
+  margin-top: 200px;
+  /* 박스들간에 테두리가 안쪽에서든 바깥에서든 겹칠때 margin collapse 현상이 발생한다. 
+  일종의 버그현상 그렇기에 margin 적용시 이상현상이 발생하니 한 쪽 박스에 padding을 줘서 
+  테두리를 띄어둬서 해결 바깥에서 겹칠시에서 한쪽에서만 margin 적용을 하면 해결 */
+}
+```
