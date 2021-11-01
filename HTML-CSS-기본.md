@@ -231,7 +231,7 @@
 }
 
 ```
-## [background 속성] 기본 사용, margin collapse 현상
+## [background 화면] 기본 사용, margin collapse 현상
 ```html
 <div class="main-background">
    <h4 class="main-title">Buy Our Shoes!</h4>
@@ -269,7 +269,7 @@
   방식으로 겹치진 테두리를 띄어주면 margin collapse 현상이 없어짐 */
 }
 ```
-## [background 속성] position 속성 사용하기 및 수정
+## [background 화면] position 속성 사용하기 및 수정
 <img src="https://user-images.githubusercontent.com/36531420/139692649-5859bafd-6735-478f-b14f-f6ffa4fd9eb2.png" title="배경" alt="back"></img><br/>
 
 ```html
