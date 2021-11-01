@@ -265,7 +265,20 @@
   font-size: 40px;
   margin-top: 200px;
   /* 박스들간에 테두리가 안쪽에서든 바깥에서든 겹칠때 margin collapse 현상이 발생한다. 
-  일종의 버그현상(겹쳐진 margin이 같이 인식돔). 그렇기에 한쪽 박스에 padding을 적용하는
+  일종의 버그현상(겹쳐진 margin이 같이 인식됨). 그렇기에 한쪽 박스에 padding을 적용하는
   방식으로 겹치진 테두리를 띄어주면 margin collapse 현상이 없어짐 */
 }
+```
+## [background 속성] position 속성 사용하기 및 수정
+```html
+<body style="margin: 0px">   <!-- body 태그에 기본적으로 적용된 마진 없애기 -->
+   <div class="main-background">
+      <h4 class="main-title">Buy Our Shoes!</h4>
+      <p class="main-content">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Iusto modi beatae vitae nulla
+        voluptates cupiditate.
+      </p>
+      <button class="main-button">구매하기</button>
+   </div>
+</body>
 ```
