@@ -231,7 +231,7 @@
 }
 
 ```
-## [background 속성] 사용해보기
+## [background 속성] 기본 사용, margin collapse 현상
 ```html
 <div class="main-background">
    <h4 class="main-title">Buy Our Shoes!</h4>
