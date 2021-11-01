@@ -335,3 +335,36 @@
 }
 
 ```
+## [background 화면] position 겹치기 및 z-index
+<img src="https://user-images.githubusercontent.com/36531420/139696452-6b0266a7-b816-4498-92c4-6a0a191e4890.png" title="배경" alt="back"></img><br/>
+```html
+<div class="main-background">
+  <!-- 생략 -->
+</div>
+<div class="explain-box">
+   <h4>How we design our shoes</h4>
+   <p>
+      Lorem ipsum dolor sit amet consectetur adipisicing elit. Quas cupiditate, aliquam ipsum esse
+      magni vero ut deleniti aspernatur ea obcaecati corrupti nobis quidem beatae?
+   </p>
+</div>
+```
+```css
+.main-button {
+  /* 생략 */
+  z-index: 5;
+  /* 누가 앞에나올지 정함, 숫자가 높을수로 화면 앞으로나옴 */
+}
+
+.explain-box {
+  width: 80%;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 20px;
+  background-color: #eee;
+  position: relative;
+  top: -220px;
+  z-index: 4;
+}
+```
