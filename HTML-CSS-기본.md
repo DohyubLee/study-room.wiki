@@ -531,7 +531,7 @@ textarea {
 <img src="https://user-images.githubusercontent.com/36531420/140726853-d1862746-7378-4cce-b3c5-52fd54647915.png
 " title="배경" alt="back"></img>
 <img src="https://user-images.githubusercontent.com/36531420/140726856-3e27f5f4-7c18-4dd5-9576-b0dd3df0c7a9.png" title="배경" alt="back"></img>
-셀 간의 간격은 border-collapse: collapse; 속성으로
+셀 간의 간격은 `border-collapse: collapse;` 속성으로
 없앨수있음
 ```html
 <div>
