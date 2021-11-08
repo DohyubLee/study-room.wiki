@@ -574,3 +574,69 @@ th {
 }
 
 ```
+## [table] cart 예제, `nth-child`, `colspan`
+<img src="https://user-images.githubusercontent.com/36531420/140776161-1820634e-f463-4fb9-b056-399b1009e453.png" title="배경" alt="back"></img><br/>
+```html
+<div class="cart-background">
+   <h3>Your Shopping Cart</h3>
+   <table class="cart-table">
+      <thead>
+         <tr>
+            <th></th>
+            <th>Item</th>
+            <th>Amount</th>
+            <th>Price</th>
+            <th>Total</th>
+         </tr>
+      </thead>
+      <tbody>
+         <tr>
+            <td>
+               <img src="img/item1.png" alt="신발" width="50px" />
+            </td>
+            <td>카메라</td>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+         </tr>
+         <tr>
+            <!-- colspan은 쉽게 말해 병합같은거 아래 예는
+            5칸을 하나로 하겠단의미 -->
+            <td colspan="5" style="text-align: right">총가격 : 7000</td>
+         </tr>
+      </tbody>
+   </table>
+</div>
+```
+```css
+.cart-background {
+  width: 100%;
+  background-color: #c2d3de;
+  padding: 30px;
+}
+
+.cart-table {
+  width: 100%;
+  max-width: 700px;
+  margin: auto;
+  background: white;
+  border-radius: 10px;
+}
+
+.cart-table td,
+.cart-table th {
+  padding: 15px;
+  border-bottom: 1px solid #c2d3de;
+}
+.cart-table thead th:nth-child(2) {
+  text-align: left;
+}
+
+/* cart-table밑에 th중 두번째에 적용 */
+.cart-table th:nth-child(2) {
+  width: 200px;
+  /* 테이블 특성상 같은 열에 있는 셀들까지 같이 적용됨!!! */
+}
+
+```
+<img src="https://user-images.githubusercontent.com/36531420/140776158-a23e9b3a-be3c-44d5-b5b0-c1d3abf98ab4.png" title="배경" alt="back"></img><br/>
