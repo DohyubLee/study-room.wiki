@@ -439,3 +439,5 @@ input[type="text"] {
   border-radius: 5px;
 }
 ```
+## [form&input] 예제 만들어보기
+<img src="https://user-images.githubusercontent.com/36531420/139725680-b4d533c9-8891-4354-8639-183e07219156.png" title="배경" alt="back"></img><br/>
