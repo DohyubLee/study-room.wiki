@@ -440,4 +440,90 @@ input[type="text"] {
 }
 ```
 ## [form&input] 예제 만들어보기
-<img src="https://user-images.githubusercontent.com/36531420/139725680-b4d533c9-8891-4354-8639-183e07219156.png" title="배경" alt="back"></img><br/>
+<img src="https://user-images.githubusercontent.com/36531420/140722115-c2e224d3-7589-4c18-adc3-ce6b50d4d7df.png" title="배경" alt="back"></img><br/>
+```html
+<div class="form-background">
+   <div class="form-white">
+      <form>
+         <div class="w-100">
+            <h3>Contact Us</h3>
+            <p>Your Email</p>
+            <input class="form-input" type="email" placeholder="ddd@ddd.com" />
+         </div>
+         <div class="w-50">
+            <p>First Name</p>
+            <input class="form-input" type="text" />
+         </div>
+         <div class="w-50">
+            <p>Last Name</p>
+            <input class="form-input" type="text" />
+         </div>
+         <div style="clear: both"></div>
+         <!-- float 효과 꺼주기 위해서 삽입 -->
+         <div class="w-100">
+            <p>Message</p>
+            <textarea class="form-input"></textarea>
+         </div>
+         <div>
+            <input id="sub" type="checkbox" />
+            <label for="sub">Subscribe</label>
+            <!-- input의 id와 label의 for를 맞춰주면 label을 눌러도 체크가
+            되는 효과가 있음 -->
+            <button class="yellow-button">SEND</button>
+         </div>
+      </form>
+   </div>
+</div>
+```
+```css
+.form-background {
+  background-color: black;
+  padding: 30px;
+}
+
+.form-white {
+  background-color: white;
+  padding: 30px;
+  width: 80%;
+  max-width: 600px;
+  margin: auto;
+  /* 가운데 정렬, width값만 지정되있기때문에
+  양 옆으로만 마진 적용 */
+}
+
+.form-input {
+  padding: 10px;
+  font-size: 20px;
+  border: 1px solid black;
+  border-radius: 5px;
+  width: 100%;
+  box-sizing: border-box;
+  /* input 태그가 가지고있는 기본 속성값으로인해
+  width값 100%를 주면 옆으로 조금 튀어나감
+  box-sizing: border-box;를 주어 border까지
+  영역으로 인식하여 딱 100%를 맞춰줌 */
+}
+
+/* 보통 이렇게 맨앞부분에 이렇게 선언하고 씀 */
+div,
+input,
+textarea {
+  box-sizing: border-box;
+}
+
+.w-100 {
+  width: 100%;
+  padding: 10px;
+}
+
+.w-50 {
+  width: 50%;
+  float: left;
+  padding: 10px;
+}
+
+.yellow-button {
+  padding: 10px;
+}
+
+```
