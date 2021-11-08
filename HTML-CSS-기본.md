@@ -527,3 +527,50 @@ textarea {
 }
 
 ```
+## [table] table 기본설명
+<img src="https://user-images.githubusercontent.com/36531420/140726853-d1862746-7378-4cce-b3c5-52fd54647915.png
+" title="배경" alt="back"></img>
+<img src="https://user-images.githubusercontent.com/36531420/140726856-3e27f5f4-7c18-4dd5-9576-b0dd3df0c7a9.png" title="배경" alt="back"></img>
+셀 간의 간격은 border-collapse: collapse; 속성으로
+없앨수있음
+```html
+<div>
+   <table>
+      <!-- thead, tbody 단지 구분을 위한 태그, 기능X -->
+      <thead>
+         <tr>
+            <th>
+               <p>ddddd</p>
+               <p>fffff</p>
+            </th>
+            <td style="vertical-align: top">2</td>
+            <!-- 테이블 셀 내에서 상하정렬할 땐 vertical-align 
+            top, bottom, middle 만 사용가능
+            display : inline 혹은 inline-block 의 박스들에선
+            좀 더 다양한 속성으로 vertical-align 사용가능 -->
+            <td>3</td>
+         </tr>
+      </thead>
+      <tbody>
+         <tr>
+            <!-- th는 글씨가 좀더 찐해짐 -->
+            <th>1</th>
+            <td>2</td>
+            <td>3</td>
+         </tr>
+      </tbody>
+   </table>
+</div>
+```
+```css
+table {
+  border-collapse: collapse;
+  /* 태그들 간에 간격 제거 */
+}
+
+td,
+th {
+  border: 1px solid black;
+}
+
+```
