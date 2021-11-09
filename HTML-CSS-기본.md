@@ -640,3 +640,54 @@ th {
 
 ```
 <img src="https://user-images.githubusercontent.com/36531420/140776158-a23e9b3a-be3c-44d5-b5b0-c1d3abf98ab4.png" title="배경" alt="back"></img><br/>
+
+## [table] cart 예제, pseudo-class
+- 상태별 스타일 지정  
+ <img src="https://user-images.githubusercontent.com/36531420/140902000-224063e9-3c6f-41e7-8cb6-e522761b207c.png" title="배경" alt="back"></img><br/>
+```html
+<button class="btn">구매하기</button>
+<a href="#" class="custom-link">링크</a>
+```
+```css
+.btn {
+  padding: 15px;
+  font-size: 20px;
+  border: none;
+  border-radius: 10px;
+  background-color: coral;
+  color: white;
+  cursor: pointer;
+}
+
+/* hover => focus => active
+순서가 중요 */
+.btn:hover {
+  background-color: chocolate;
+}
+
+/* 커서가 가리키고 있을때
+input만 커서가 있는게 아님 */
+.btn:focus {
+  background-color: gray;
+}
+
+/* 클릭을 한 상태 */
+.btn:active {
+  background-color: brown;
+}
+
+.custom-link {
+  text-decoration: none;
+}
+
+/* 방문전 링크 스타일 설정시 */
+.custom-link:link {
+  color: violet;
+}
+
+/* 방문후 링크 스타일 설정시 */
+.custom-link:visited {
+  color: black;
+}
+
+```
