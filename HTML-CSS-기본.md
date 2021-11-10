@@ -742,3 +742,26 @@ body {
 폰트마다 다를지만 어떤 폰트들은 확대시 깨지는 문제가 있음 특히 원도우에서
 그래서 글자를 아주 살짝 돌려주면 좀 더 부드러워질수가 있음
 문제가 있을시 사용하면 좋은 방법
+
+## `flex` 기본 설명
+```html
+<div class="flex-container">
+   <div class="flex-item">1</div>
+   <div class="flex-item">2</div>
+   <div class="flex-item">3</div>
+</div>
+```
+```css
+.flex-container {
+  background-color: greenyellow;
+  height: 400px;
+}
+
+.flex-item {
+  width: 100px;
+  height: 100px;
+  background-color: gray;
+  margin: 5px;
+}
+
+```
