@@ -743,7 +743,9 @@ body {
 그래서 글자를 아주 살짝 돌려주면 좀 더 부드러워질수가 있음
 문제가 있을시 사용하면 좋은 방법
 
-## `flex` 기본 설명
+## [flex] 기본 설명
+### 기본 상태
+<img src="https://user-images.githubusercontent.com/36531420/141198820-2dd2136d-d4f9-445a-b450-24353d91c82d.png" title="배경" alt="back"></img><br/>
 ```html
 <div class="flex-container">
    <div class="flex-item">1</div>
@@ -764,4 +766,61 @@ body {
   margin: 5px;
 }
 
+```
+### [flex] 적용
+<img src="https://user-images.githubusercontent.com/36531420/141199229-80841241-2baf-4534-b9b2-09716278fd1a.png" title="배경" alt="back"></img><br/>
+```css
+.flex-container {
+  /* 기본적으로 가로 배치가 됨 */
+  display: flex;
+  /* 생략 */
+}
+```
+### [flex] `justify-content`
+<img src="https://user-images.githubusercontent.com/36531420/141199899-4dd45f67-962d-4f60-b5b8-3c3f6e64cdb2.png" title="배경" alt="back"></img><br/>
+- flex가 적용된 box 내의 box들을 가로 방향으로 정렬할때
+```css
+.flex-container {
+  display: flex;
+  justify-content: center;
+}
+```
+### [flex] `flex-direction`
+<img src="https://user-images.githubusercontent.com/36531420/141198820-2dd2136d-d4f9-445a-b450-24353d91c82d.png" title="배경" alt="back"></img><br/>
+- flex가 적용된 box의 기본 배치 방향이 가로인데 배치 방향을 세로로 바꿀때, => 그에 따라 `justify-content`,`align-items` 정렬 방향이 바뀔수있음
+```css
+.flex-container {
+  display: flex;
+  flex-direction: column;
+}
+```
+### [flex] `flex-wrap`
+<img src="https://user-images.githubusercontent.com/36531420/141201264-af4bced4-6c21-4a53-8cf2-62344d1737dc.png" title="배경" alt="back"></img><br/>
+- flex가 적용된 box는 기본적으로 내부 요소들의 크기를 늘려도 아래로 넘어가지 않는 선에서 최대화가 진행되는데 `flex-wrap: wrap;`으로 설정하면 바꿀수있음
+```css
+.flex-container {
+  display: flex;
+  flex-wrap: wrap;
+}
+```
+
+### [flex] `align-items`
+<img src="https://user-images.githubusercontent.com/36531420/141202086-c97e338c-2550-4222-942e-91e247776efc.png" title="배경" alt="back"></img><br/>
+- flex가 적용된 box의 상하 정렬시 사용
+```css
+.flex-container {
+  display: flex;
+  align-items: center;
+}
+```
+### [flex] `flex-grow`
+<img src="https://user-images.githubusercontent.com/36531420/141202852-defc7156-1d26-492e-93bd-804c1adbe6e0.png" title="배경" alt="back"></img><br/>
+- flex가 적용된 box내의 요소들의 영역 비율(기본적으로 가로방향), `flex-grow`를 설정한 요소들끼리의 비율을 의미하며 설정이 안되 요소들은 자기 기본값을 유지
+```html
+<div class="flex-container">
+   <div class="flex-item">1</div>
+   <div class="flex-item" style="flex-grow: 1">2</div>
+   <div class="flex-item">3</div>
+   <div class="flex-item">4</div>
+</div>
 ```
