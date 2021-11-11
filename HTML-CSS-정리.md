@@ -976,3 +976,14 @@ https://user-images.githubusercontent.com/36531420/141381968-f00f9f40-d3d4-463d-
   }
 }
 ```
+
+## 익스플로러 호환성 해결법
+### css파일 조건부 적용법
+- head 태그에 작성해서 사용하며
+  아래 코드의 의미는
+  버전9 미만부터 적용하라는 의미
+```html
+<!--[if lt IE 9]>
+  <link rel="stylesheet" type="text/css" href="css/ie8.css" />
+<![endif]-->
+```
