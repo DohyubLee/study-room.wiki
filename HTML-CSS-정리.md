@@ -908,3 +908,71 @@ initial-scale=1 이 부분은 접속시의 화면 줌레벨 설정입니다.<br/
 ```
 #### - 권장 Breakpoint
 **1200px** / 992px / **768px** / 576px
+
+## 반응형 UI 예시
+### - pc버전(보통 pc버전 먼저 작성한다)
+<img src="https://user-images.githubusercontent.com/36531420/141381963-ff90a676-402a-4e35-a43d-a4e53777fd0e.png" title="배경" alt="back"></img><br/>
+```html
+<div class="product-container">
+   <div>
+      <h4>Fast Shipping</h4>
+      <p>Lorem isum</p>
+   </div>
+   <div>
+      <h4>Fast Shipping</h4>
+      <p>Lorem isum</p>
+   </div>
+   <div>
+      <h4>Fast Shipping</h4>
+      <p>Lorem isum</p>
+   </div>
+   <div>
+      <h4>Fast Shipping</h4>
+      <p>Lorem isum</p>
+   </div>
+   <div style="float: none; clear: both"></div>
+   <!-- float 꺼주기 위해서 -->
+</div>
+```
+```css
+/* 반응형 UI pc버전 */
+/* 보통 pc버전을 먼저 만들고 시작한다 */
+.product-container {
+  width: 80%;
+  max-width: 1000px;
+  margin: auto;
+  margin-top: 50px;
+  margin-bottom: 50px;
+}
+
+.product-container div {
+  float: left;
+  width: 25%;
+  text-align: center;
+}
+```
+### - 태블릿 버전
+<img src="https://user-images.githubusercontent.com/36531420/141381966-8e205082-f322-4b61-b498-052fca10399b.png" title="배경" alt="back"></img><br/>
+```css
+/* 태플릿 버전 */
+@media screen and (max-width: 1200px) {
+  .product-container {
+    max-width: 700px;
+  }
+
+  .product-container div {
+    width: 50%;
+  }
+}
+```
+### - 모바일 버전
+<img src="
+https://user-images.githubusercontent.com/36531420/141381968-f00f9f40-d3d4-463d-b18c-ddf38387feb7.png" title="배경" alt="back"></img><br/>
+```css
+/* 모바일 버전 */
+@media screen and (max-width: 768px) {
+  .product-container div {
+    width: 100%;
+  }
+}
+```
