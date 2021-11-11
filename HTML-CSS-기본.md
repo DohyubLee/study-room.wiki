@@ -824,3 +824,43 @@ body {
    <div class="flex-item">4</div>
 </div>
 ```
+
+## head 태그에 들어갈 내용 정리
+### 2. 스타일 태그
+```html
+<head>
+  <style>
+    .button {
+      color : red;
+    }
+  </style>
+</head>
+```
+CSS 파일을 만들기 귀찮으면 <style> 태그를 열어서 CSS를 작성하기도 합니다.<br/>
+CSS 파일과 유사하게 동작합니다.<br/>
+<body> 안에 넣어도 동작하는데 html 파일안의 코드는 위에 있을 수록 먼저 읽기 때문에<br/>
+<body>태그 맨 밑 같은 곳에 두면 사이트 로딩시 스타일이 잠깐 깨질 수 있습니다.<br/>
+그래서 넣을거면 <head>에 넣는 사람이 많습니다.<br/>
+
+### 4. 여러가지 meta 태그
+```html
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="자바스크립트 인강 전문 코딩애플입니다.">
+  <meta name="keywords" content="HTML,CSS,JavaScript,자바스크립트,코딩">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+```
+1. 사이트의 인코딩 형식을 지정할 때 charset="UTF-8" 이라고 속성을 적을 수 있습니다.<br/>
+2. 사이트의 검색 결과 화면에 뜨는 글귀를 수정하고 싶으면 이런 속성들을 추가할 수 있습니다. name="description" content="어쩌구"<br/>
+description은 구글 검색시 파란 제목으로 뜨는 글귀,<br/>
+keywords는 검색에 도움을 주는 키워드 등입니다.<br/>
+(이런건 온라인 마케팅 하는 사람들이 잘 압니다)<br/>
+
+3. 사이트 초기 zoom 레벨이나 폭을 지정해주려면 name="viewport" 라는 속성을 부여하시면 됩니다.<br/>
+width=device-width는 모바일 기기의 실제 폭으로 렌더링 해주세요 라는 뜻입니다.<br/>
+요즘 스마트폰 가로 해상도가 1920px을 넘어가는 폰들이 많죠.<br/>
+그럼 이것만 보고 1920px 에 해당하는 페이지를 띄워줄 수는 없겠죠?<br/>
+그래서 실제 접속시 스마트폰 기기의 실제 가로폭을 보고 렌더링하라고 명령하는 부분이라고 보시면 됩니다.<br/>
+initial-scale=1 이 부분은 접속시의 화면 줌레벨 설정입니다.<br/>
+그래서 반응형 웹을 만들 때 저 meta 태그를 복붙하시고 시작하시면 되겠습니다.<br/>
