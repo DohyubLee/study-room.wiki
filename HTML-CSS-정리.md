@@ -864,3 +864,47 @@ width=device-width는 모바일 기기의 실제 폭으로 렌더링 해주세�
 그래서 실제 접속시 스마트폰 기기의 실제 가로폭을 보고 렌더링하라고 명령하는 부분이라고 보시면 됩니다.<br/>
 initial-scale=1 이 부분은 접속시의 화면 줌레벨 설정입니다.<br/>
 그래서 반응형 웹을 만들 때 저 meta 태그를 복붙하시고 시작하시면 되겠습니다.<br/>
+
+## 단위와 반응형 UI
+### - 웹에서 쓰는 단위
+```css
+.box {
+  width : 16px; /* 기본 px 단위 */
+  width : 1.5rem; /* html태그 혹은 기본 폰트사이즈의 1.5배 */
+  width : 2em; /* 내 폰트사이즈 혹은 상위요소 폰트사이즈의 2배 */
+  width : 50vw; /* 브라우저(viewport) 화면 폭의 50% */
+  width : 50vh; /* 브라우저(viewport) 화면 높이의 50% */
+}
+```
+
+### - 반응형 UI 사용하기, `media query`
+```html
+<head>
+   <!-- 생략 -->
+   <!-- 반응형 UI를 하기위해 추가해줌 -->
+   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+</head>
+```
+```css
+/* 반응형 UI를 위한 코드 */
+
+/*보통 맨 밑에 작성한다 */
+@media screen and (max-width: 1200px) {
+  /* 1200px보다 작을때 밑에 코드를 [추가]하라는 의미 */
+  /* 기존에 적용된 속성이 있으면 밑에 값으로 바뀜(우선 적용) */
+  .main-title {
+    font-size: 30px;
+  }
+}
+
+/* 여러개 작성 가능 */
+@media screen and (max-width: 768px) {
+  /* 768px 보다 작을때부터는 이 코드가 적용됨 */
+  .main-title {
+    font-size: 20px;
+  }
+}
+
+```
+#### - 권장 Breakpoint
+**1200px** / 992px / **768px** / 576px
