@@ -987,3 +987,55 @@ https://user-images.githubusercontent.com/36531420/141381968-f00f9f40-d3d4-463d-
   <link rel="stylesheet" type="text/css" href="css/ie8.css" />
 <![endif]-->
 ```
+
+## Font Awesome(라이브러리) 아이콘 넣기
+<img src="https://user-images.githubusercontent.com/36531420/141388394-6481cc8e-3d49-4665-8dd0-23297ae7024c.png" title="배경" alt="back"></img><br/>
+### `cdn`방식과 `직접다운`방식 => 둘 중 하나 선택해서 사용하면됨
+#### - `cdn`방식
+```html
+    <!-- fontawesome cdn 방식 -->
+    <!-- 장점은 적용이 쉽다 => 아래코드만 복붙하면 사용이 가능하다 -->
+    <!-- 단점은 해당 서버가 불능시 사용불가 => 불안함 -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta2/css/all.min.css"
+      integrity="sha512-YWzhKL2whUzgiheMoBFwW8CKV4qpHQAEuvilg9FAn5VJUDwKZZxkJNuGM4XkWuk94WCrrwslk8yWNGmY1EduTA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+```
+#### - `직접다운`방식
+```html
+    <!-- 직접 파일을 다운로드해서 사용하는 방식 -->
+    <!-- 장점은 cdn 방식보다 불능에대해서 안전하다 -->
+    <!-- 단점은 직접 가지고있다보니 무겁다 -->
+    <link rel="stylesheet" href="fontawesome/css/all.min.css" />
+```
+### 아이콘 적용 예시
+```html
+<div class="product-container">
+   <div>
+      <!-- fontawesome에서 가져온 아이콘 -->
+      <!-- 이미지가 아니고 font!! 즉 font-size같은 속성 사용가능 -->
+      <!-- fa-3x같은 지정된 class명으로 크기 조절도 가능 -->
+      <i class="fas fa-shopping-cart fa-3x"></i>
+      <h4>Fast Shipping</h4>
+      <p>Lorem isum</p>
+   </div>
+<!-- 생략 -->
+</div>
+```
+```css
+/* 직접 태그에 css 적용 가능 */
+.product-container i {
+  background-color: burlywood;
+  width: 100px;
+  height: 100px;
+  border-radius: 50px;
+  padding-top: 25px;
+  box-sizing: border-box;
+  color: blueviolet;
+  /* fontawesome에서 가져온 아이콘은 */
+  /* font이기때문에 color 속성 사용가능 */
+}
+```
