@@ -1039,3 +1039,66 @@ https://user-images.githubusercontent.com/36531420/141381968-f00f9f40-d3d4-463d-
   /* font이기때문에 color 속성 사용가능 */
 }
 ```
+
+## `transition` 애니메이션 효과주기
+<img src="https://user-images.githubusercontent.com/36531420/141660120-2a7155c4-7d95-4e0d-83f6-238aecb3df28.png" title="배경" alt="back"></img><br/>
+<img src="https://user-images.githubusercontent.com/36531420/141660121-38a29c6a-ecae-4149-84ab-8613dfb64a5b.png" title="배경" alt="back"></img><br/>
+```html
+<div class="shop-bg">
+   <div class="shop-container">
+      <div class="shop-item">
+         <!-- 밑에 overlay박스에서 absolute적용하기위해 부모에 relative설정하기 -->
+         <div style="position: relative">
+            <div class="overlay">
+               <!-- 반투명하게 덮어질 box, 붕띄어서 겹쳐지는 효과를 보기위해
+                    position: absolute을 적용 -->
+            </div>
+            <img src="/img/product1-1.jpg" alt="" />
+         </div>
+      </div>
+      <div class="shop-item"><img src="img/product2.jpg" alt="" /></div>
+      <div class="shop-item"><img src="img/product3.jpg" alt="" /></div>
+   </div>
+</div>
+```
+
+```css
+.shop-bg {
+  background-color: #eee;
+  padding: 20px;
+}
+
+.shop-container {
+  /* 박스들을 가로배치하기위해 flex설정 */
+  display: flex;
+  width: 90%;
+  margin: auto;
+}
+
+.shop-item {
+  width: 33%;
+  padding: 10px;
+}
+
+.overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  /* transition: all 1s; (위 속성전체중 아무거나 변화를 감지하며 동작하라는 의미)*/
+  transition: opacity 1s;
+  /* opacity라는 속성이 변하면 1초동안 변화를 하라는 의미 */
+}
+
+.overlay:hover {
+  /* 마우스를 갖다대면 0=>1까지 1초동안 변함 */
+  opacity: 1;
+  /* 1은 불투명도 100%를 의미 */
+}
+
+.shop-item img {
+  width: 100%;
+  display: block;
+}
+```
