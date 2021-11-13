@@ -1102,3 +1102,45 @@ https://user-images.githubusercontent.com/36531420/141381968-f00f9f40-d3d4-463d-
   display: block;
 }
 ```
+### 아래서 올라오는 애니메이션효과
+<img src="https://user-images.githubusercontent.com/36531420/141660972-5199297d-9d11-456d-a570-f79bbfc39299.png" title="배경" alt="back"></img><br/>
+- 이번 예제는 `html`과 `css`만으로만 작성하였지만 `자바스크립트`를 이용하여 애니메이션의 트리거를 설정할수있다.
+```html
+<div class="shop-bg">
+   <div class="shop-container">
+      <div class="shop-item">
+         <div style="position: relative">
+            <div class="overlay-wrap">
+               <div class="overlay-black">
+                  <span style="color: white">$80</span>
+               </div>
+            </div>
+            <img src="/img/product1-1.jpg" alt="" />
+         </div>
+      </div>
+      <div class="shop-item"><img src="img/product2.jpg" alt="" /></div>
+      <div class="shop-item"><img src="img/product3.jpg" alt="" /></div>
+   </div>
+</div>
+```
+```css
+.overlay-wrap {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  /* 영역 넘어가는거 숨겨진다는 의미 */
+}
+
+.overlay-black {
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.3);
+  margin-top: 100%;
+  transition: all 1s;
+}
+
+.overlay-wrap:hover .overlay-black {
+  margin-top: 50%;
+}
+```
